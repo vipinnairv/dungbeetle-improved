@@ -1,0 +1,50 @@
+# Replace the logins and the key. The ERPNext login needs only SELECT permission.
+[app]
+log_level = "INFO"
+default_job_ttl = "24h"
+cleanup_interval = "10m"
+query_timeout = "5m"
+audit_log = "audit.log"
+
+[app.api_keys]
+bva = "change-me-to-a-long-random-key"
+
+[job_queue.broker]
+type = "redis"
+addresses = ["127.0.0.1:6379"]
+password = ""
+db = 1
+max_idle = 5
+dial_timeout = "1s"
+read_timeout = "3s"
+write_timeout = "3s"
+
+[job_queue.state]
+type = "redis"
+addresses = ["127.0.0.1:6379"]
+password = ""
+db = 1
+max_idle = 5
+dial_timeout = "1s"
+read_timeout = "3s"
+write_timeout = "3s"
+expiry = "24h"
+meta_expiry = "24h"
+
+[results.reports]
+type = "postgres"
+dsn = "postgres://user:password@127.0.0.1:5432/reports?sslmode=disable"
+unlogged = true
+max_idle = 5
+max_active = 20
+connect_timeout = "10s"
+conn_max_lifetime = "300s"
+results_table = "results_%s"
+
+[db.erpnext]
+type = "mysql"
+dsn = "readonly_user:password@tcp(127.0.0.1:3306)/erpnext?parseTime=true"
+max_idle = 2
+max_active = 5
+connect_timeout = "10s"
+conn_max_lifetime = "300s"
